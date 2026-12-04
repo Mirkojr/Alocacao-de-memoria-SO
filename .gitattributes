@@ -1,2 +1,5 @@
 # A versão em C roda no Linux/WSL a partir deste checkout: sem CRLF nesses arquivos
 hugepages/** text eol=lf
+
+# binário pronto: não converter quebra de linha dentro dele
+hugepages/executavel-linux/simulador binary
