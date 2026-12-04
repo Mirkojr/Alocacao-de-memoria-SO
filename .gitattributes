@@ -1,0 +1,2 @@
+# A versão em C roda no Linux/WSL a partir deste checkout: sem CRLF nesses arquivos
+hugepages/** text eol=lf

@@ -113,13 +113,24 @@ alloc 6 next
 | `exemplo-defrag.cmd` | A tabela do defrag do enunciado (`defrag opt`). |
 | `exemplo-erro.cmd` | Coalescência de três buracos e um `alloc` sem espaço contíguo. |
 
+## Versão com Huge Pages (Trabalho 2 das aulas práticas)
+
+A pasta [`hugepages/`](hugepages/README.md) traz o mesmo simulador reescrito em C, com a memória simulada apoiada em memória real obtida com páginas normais (4 KB) ou com huge pages (2 MB). Ela também tem um teste que mostra o tempo de execução em cada caso. Precisa de Linux ou WSL:
+
+```
+cd hugepages
+make
+sudo sh scripts/preparar-hugepages.sh
+./simulador bench
+```
+
 ## Testes
 
 ```
 python -m unittest discover -s tests -v
 ```
 
-Os testes reproduzem os exemplos do PDF (sessão do `show`, tabela do Next Fit e tabela do defrag), os casos de borda das regras, a CLI de ponta a ponta e as rotas do servidor.
+Os testes reproduzem os exemplos do PDF (sessão do `show`, tabela do Next Fit e tabela do defrag), os casos de borda das regras, a CLI de ponta a ponta e as rotas do servidor. No Linux, com a versão em C compilada, `tests/test_hugepages.py` também confere que ela dá a mesma saída que a versão Python.
 
 ## Estrutura
 
@@ -130,4 +141,5 @@ web/        index.html, estilo.css e js/ (main, api, historico, painel, editor)
 api/        funções da Vercel (reaproveitam o src/servidor.py); config em vercel.json
 roteiros/   roteiros de exemplo
 tests/      testes automatizados
+hugepages/  versão em C com huge pages e o benchmark (Trabalho 2 das aulas práticas)
 ```
